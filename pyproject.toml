@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "learning-fc-mjlab"
+version = "0.1.0"
+description = "mjlab-based tactile force-control training pipeline for learning_fc."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "matplotlib>=3.9",
+    "mjlab>=1.3.0,<2",
+    "mujoco>=3.3.7,<4",
+    "numpy>=1.26",
+    "scienceplots>=2.1",
+    "scipy>=1.17.1",
+    "torch>=2.7.0",
+    "typer>=0.15",
+    "wandb>=0.27.0",
+]
+
+[project.scripts]
+play = "learning_fc_mjlab.play:main"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.3.0",
+    "pytest>=9.0.3",
+    "ruff>=0.15.13",
+]
+
+[tool.uv.sources]
+mjlab = { path = "../mjlab", editable = true }
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["learning_fc_mjlab*"]
+
+[tool.setuptools.package-data]
+learning_fc_mjlab = [
+    "assets/**/*.xml",
+    "assets/**/*.stl",
+    "assets/**/*.obj",
+]
+
+[project.entry-points."mjlab.tasks"]
+learning_fc_mjlab = "learning_fc_mjlab"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 80
+
+[tool.ruff.format]
+docstring-code-format = true
+quote-style = "double"
+
+[tool.ruff.lint]
+select = [
+    "B",
+    "D",
+    "E",
+    "F",
+    "I",
+    "SIM",
+    "UP",
+    "W",
+]
+ignore = [
+    "D415",  # 中文注释以 。结尾，非英文 .
+    "E501",
+]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
